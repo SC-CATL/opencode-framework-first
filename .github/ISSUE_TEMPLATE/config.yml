@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题
+    url: https://github.com/SC-CATL/opencode-framework-first/security/policy
+    about: 请勿公开报告安全漏洞，按 SECURITY.md 私下联系。
+  - name: 使用与安装问题
+    url: https://github.com/SC-CATL/opencode-framework-first#安装
+    about: 先看 README 的安装与使用说明。

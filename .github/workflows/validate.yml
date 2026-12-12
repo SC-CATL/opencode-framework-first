@@ -1,0 +1,63 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Required files
+        run: |
+          set -e
+          for f in README.md LICENSE .gitignore CONTRIBUTING.md SECURITY.md; do
+            if [ ! -f "$f" ]; then
+              echo "::error file=$f::缺少必需文件 $f"
+              exit 1
+            fi
+          done
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          set -e
+          file="skills/framework-first/SKILL.md"
+          if [ ! -f "$file" ]; then
+            echo "::error file=$file::缺少 SKILL.md"
+            exit 1
+          fi
+          if [ "$(head -n1 "$file")" != "---" ]; then
+            echo "::error file=$file::SKILL.md 必须以 frontmatter 开头"
+            exit 1
+          fi
+          for key in name description; do
+            if ! grep -qE "^${key}:[[:space:]]*[^[:space:]]" "$file"; then
+              echo "::error file=$file::frontmatter 缺少非空的 ${key}"
+              exit 1
+            fi
+          done
+          echo "frontmatter OK"
+
+      - name: Validate LICENSE is MIT
+        run: |
+          set -e
+          if ! grep -q "MIT License" LICENSE; then
+            echo "::error file=LICENSE::LICENSE 不是 MIT"
+            exit 1
+          fi
+
+      - name: Check trailing whitespace in Markdown
+        run: |
+          set -e
+          if git grep -nE "[[:blank:]]+$" -- '*.md' ':!CHANGELOG.md'; then
+            echo "::error::Markdown 存在行尾空白"
+            exit 1
+          fi
+          echo "whitespace OK"
