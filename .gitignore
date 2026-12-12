@@ -1,0 +1,26 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs & temp
+*.log
+*.tmp
+/tmp/
+
+# Env & secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Audit report (local only)
+报告.md
+报告.json
